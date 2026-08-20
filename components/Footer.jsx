@@ -1,89 +1,99 @@
+'use client'
 import Link from 'next/link'
-import { FiLinkedin, FiInstagram, FiTwitter, FiArrowRight } from 'react-icons/fi'
 
-const footerLinks = [
-  { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
-  { label: 'Projects', href: '/projects' },
-  { label: 'Services', href: '/services' },
-  { label: 'Partners', href: '/partners' },
-  { label: 'Invest', href: '/invest' },
-  { label: 'Contact', href: '/contact' },
+const nav = [
+  { href: '/about', label: 'Mission' },
+  { href: '/courses', label: 'Courses' },
+  { href: '/mentorship', label: 'Mentorship' },
+  { href: '/resources', label: 'Resources' },
+  { href: '/events', label: 'Events' },
+  { href: '/contact', label: 'Contact' },
 ]
 
 export default function Footer() {
   return (
-    <footer className="bg-navy-dark border-t border-gold/10 text-white">
-      <div className="max-w-7xl mx-auto px-6 pt-20 pb-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
-          {/* Brand — wide column */}
-          <div className="md:col-span-5">
-            <div className="mb-6">
-              <span className="font-serif text-3xl font-bold text-white block leading-none tracking-tight">DEVELOP</span>
-              <span className="font-serif text-3xl font-bold text-gold block leading-none tracking-tight">THE SOUTH</span>
+    <footer style={{ borderTop: '1px solid rgba(242,240,236,0.06)', background: 'rgba(255,255,255,0.01)' }}>
+      <div className="container" style={{ paddingTop: 'clamp(48px, 8vw, 80px)', paddingBottom: 'clamp(32px, 5vw, 48px)' }}>
+
+        {/* Top grid */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+          gap: 'clamp(32px, 5vw, 64px)',
+          marginBottom: 'clamp(40px, 6vw, 72px)',
+        }}>
+          {/* Brand */}
+          <div style={{ gridColumn: 'span 2' }}>
+            <div style={{ marginBottom: 16 }}>
+              <span style={{ fontFamily: 'Syne, sans-serif', fontSize: 20, fontWeight: 800, letterSpacing: '-0.02em', color: '#F2F0EC' }}>DEVELOP</span>
+              <span style={{
+                fontFamily: 'Syne, sans-serif', fontSize: 20, fontWeight: 800,
+                letterSpacing: '-0.02em', marginLeft: 6,
+                background: 'linear-gradient(135deg, #E8C96A 0%, #C9A84C 100%)',
+                WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
+              }}>THE SOUTH</span>
             </div>
-            <p className="text-white/45 text-sm leading-relaxed max-w-xs mb-8">
-              A modern real estate initiative building wealth, opportunity, and legacy across the American South.
+            <p style={{ color: 'rgba(242,240,236,0.35)', fontSize: 14, lineHeight: 1.8, maxWidth: '32ch' }}>
+              Education, mentorship, resources, and events for the next generation of Sunbelt builders.
             </p>
-            <div className="flex gap-4">
-              <a href="#" aria-label="LinkedIn" className="w-9 h-9 border border-white/15 flex items-center justify-center text-white/50 hover:text-gold hover:border-gold transition-all duration-200">
-                <FiLinkedin size={16} />
-              </a>
-              <a href="#" aria-label="Instagram" className="w-9 h-9 border border-white/15 flex items-center justify-center text-white/50 hover:text-gold hover:border-gold transition-all duration-200">
-                <FiInstagram size={16} />
-              </a>
-              <a href="#" aria-label="Twitter / X" className="w-9 h-9 border border-white/15 flex items-center justify-center text-white/50 hover:text-gold hover:border-gold transition-all duration-200">
-                <FiTwitter size={16} />
-              </a>
-            </div>
           </div>
 
           {/* Navigation */}
-          <div className="md:col-span-3">
-            <h4 className="text-xs font-semibold tracking-[0.2em] uppercase text-gold mb-6">Navigation</h4>
-            <ul className="space-y-3">
-              {footerLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-white/45 text-sm hover:text-white transition-colors duration-200"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
+          <div>
+            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#C9A84C', marginBottom: 20 }}>
+              Initiative
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              {nav.map(link => (
+                <Link key={link.href} href={link.href} style={{
+                  fontSize: 14, color: 'rgba(242,240,236,0.45)', textDecoration: 'none', transition: 'color 0.15s',
+                }}
+                  onMouseOver={e => e.currentTarget.style.color = 'rgba(242,240,236,0.85)'}
+                  onMouseOut={e => e.currentTarget.style.color = 'rgba(242,240,236,0.45)'}
+                >
+                  {link.label}
+                </Link>
               ))}
-            </ul>
+            </div>
           </div>
 
-          {/* Contact + CTA */}
-          <div className="md:col-span-4">
-            <h4 className="text-xs font-semibold tracking-[0.2em] uppercase text-gold mb-6">Contact</h4>
-            <ul className="space-y-3 text-white/45 text-sm mb-8">
-              <li>Charlotte, NC & Southeast Region</li>
-              <li>
-                <a href="mailto:info@developthesouth.com" className="hover:text-white transition-colors duration-200">
-                  info@developthesouth.com
-                </a>
-              </li>
-            </ul>
-            <Link
-              href="/contact"
-              className="group inline-flex items-center gap-2 px-6 py-3 border border-gold text-gold text-sm font-semibold hover:bg-gold hover:text-navy transition-all duration-200"
-            >
-              Get In Touch
-              <FiArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform duration-200" />
-            </Link>
+          {/* Contact */}
+          <div>
+            <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#C9A84C', marginBottom: 20 }}>
+              Contact
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              <span style={{ fontSize: 14, color: 'rgba(242,240,236,0.35)' }}>Charlotte, NC</span>
+              <span style={{ fontSize: 14, color: 'rgba(242,240,236,0.35)' }}>Sunbelt Region</span>
+              <a href="mailto:info@developthesouth.com" style={{
+                fontSize: 14, color: 'rgba(242,240,236,0.45)', textDecoration: 'none',
+                transition: 'color 0.15s', marginTop: 8,
+              }}
+                onMouseOver={e => e.currentTarget.style.color = '#C9A84C'}
+                onMouseOut={e => e.currentTarget.style.color = 'rgba(242,240,236,0.45)'}
+              >
+                info@developthesouth.com
+              </a>
+            </div>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-white/25 text-xs">
-            &copy; {new Date().getFullYear()} Develop The South. All rights reserved.
-          </p>
-          <p className="text-white/20 text-xs tracking-wide uppercase">
-            Built for the South. Built to Last.
-          </p>
+        {/* Bottom bar */}
+        <div style={{
+          borderTop: '1px solid rgba(242,240,236,0.06)',
+          paddingTop: 24,
+          display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+          flexWrap: 'wrap', gap: 12,
+        }}>
+          <span style={{ fontSize: 12, color: 'rgba(242,240,236,0.2)' }}>
+            &copy; {new Date().getFullYear()} Develop The South. All rights reserved. &middot;{' '}
+            <a href="/privacy" style={{ color: 'rgba(242,240,236,0.45)', textDecoration: 'none' }}>
+              Privacy Policy
+            </a>
+          </span>
+          <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'rgba(242,240,236,0.15)' }}>
+            The South Deserves Better.
+          </span>
         </div>
       </div>
     </footer>
